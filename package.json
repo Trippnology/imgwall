@@ -17,6 +17,7 @@
   "dependencies": {
     "@hapi/hapi": "21.4.10",
     "commander": "15.0.0",
+    "figlet": "1.11.4",
     "sharp": "0.35.3",
     "signale": "1.4.0"
   },

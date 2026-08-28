@@ -4,6 +4,7 @@ import { exit } from "node:process";
 import { program } from "commander";
 import { scan } from "./lib/scan.js";
 import { startServer } from "./lib/server.js";
+import { logo } from "./lib/logo.js";
 
 program
   .name("imgwall")
@@ -46,6 +47,7 @@ try {
   const excludeDirs = opts.excludeDirs !== undefined
     ? opts.excludeDirs.split(",").map((s) => s.trim()).filter(Boolean)
     : [];
+  console.log(logo());
   images = await scan(opts.directory, { recursive: opts.recursive, sort: opts.sort, excludeDirs });
 } catch (err) {
   console.error(err.message);
