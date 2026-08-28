@@ -1,15 +1,22 @@
 #!/usr/bin/env node
 
 import { exit } from "node:process";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
 import { program } from "commander";
 import { scan } from "./lib/scan.js";
 import { startServer } from "./lib/server.js";
 import { logo } from "./lib/logo.js";
 
+const { version } = JSON.parse(
+  readFileSync(join(dirname(fileURLToPath(import.meta.url)), "package.json"))
+);
+
 program
   .name("imgwall")
   .description("Infinite-scroll masonry image gallery server")
-  .version("0.0.1")
+  .version(version)
   .option("-d, --directory <dirs>", "comma-separated directories to scan", process.cwd())
   .option("-s, --sort <mode>", "random | name-asc | name-des | date-asc | date-des", "random")
   .option("-r, --recursive", "include subdirectories", false)

@@ -8,6 +8,14 @@ Infinite-scroll masonry gallery server. Point it at a directory of images and it
 
 ## Install
 
+From the private registry:
+
+```sh
+npm install -g @trippnology/imgwall
+```
+
+Or from a checkout of this repo:
+
 ```sh
 npm install -g .
 ```
