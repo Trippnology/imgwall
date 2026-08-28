@@ -13,8 +13,10 @@ Use the commander module.
 - `-r, --recursive` — include subdirectories (default: top-level only)
 - `--port` — default: random free port picked by OS
 - `-a, --autoscroll [rate]` — auto-scroll the wall at rate px/sec
-  (default 50); pauses on user input (5s idle resumes), while the
-  lightbox is open, and at the end of the wall
+  (default 50); pauses on user input (5s idle resumes) and while the
+  lightbox is open
+- `--no-loop` — stop at the end of the image list instead of looping
+  forever (default: loop)
 
 ## Scanning
 
@@ -37,7 +39,10 @@ startup prints localhost + LAN URLs.
   icons are sharp-generated PNGs served from memory
   (`/icon-192.png`, `/icon-512.png`, incl. maskable)
 - `GET /api/images?offset=&limit=` — JSON batch of image metadata
-  (batch size 25); client appends for infinite scroll
+  (batch size 25); client appends for infinite scroll. Unless disabled
+  via `--no-loop`, the index wraps with modulo once the list is
+  exhausted — same ids (and cache-hot thumbs) come round again, and the
+  response's `loop:true` tells the client to keep scrolling forever
 - `GET /img/:id` — full-size image stream
 - `GET /thumb/:id` — thumbnail generated on demand via sharp
   (~400px wide, JPEG), cached in memory LRU (cap ~2000 entries)
