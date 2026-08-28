@@ -16,6 +16,7 @@ program
   .option("-e, --exclude-dirs <dirs>", "comma-separated subdirectory names to exclude (use with -r)")
   .option("-p, --port <number>", "port (default: random free port)")
   .option("-l, --lan", "listen on all network interfaces (reachable from LAN)")
+  .option("--auth", "require a session token in the URL to view the wall (generated at startup)")
   .option("-a, --autoscroll [rate]", "auto-scroll the wall (rate in px/sec, default 50)")
   .option("--no-animation", "flatten animated images to static thumbnails")
   .option("--no-loop", "stop at the end of the image list instead of looping forever")
@@ -62,4 +63,4 @@ if (images.length === 0) {
   exit(1);
 }
 
-await startServer({ images, port, lan: opts.lan, autoscroll, animation: opts.animation, loop: opts.loop });
+await startServer({ images, port, lan: opts.lan, autoscroll, animation: opts.animation, loop: opts.loop, auth: opts.auth });

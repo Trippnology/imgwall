@@ -13,6 +13,13 @@ Use the commander module.
 - `-r, --recursive` — include subdirectories (default: top-level only)
 - `--port` — default: random free port picked by OS
 - `-l, --lan` — listen on all network interfaces (default: localhost only)
+- `--auth` — require a session token in the URL to view the wall.
+  A token is generated per run with `crypto.randomBytes` and printed
+  in the startup URLs (e.g. `http://localhost:1234/?auth=abc…`).
+  First valid visit trades the `?auth=` query for a 30-day HttpOnly
+  cookie and is redirected to the clean URL; everything else without
+  it gets 401. Token rotates every run, so bookmarked URLs from a
+  previous run stop working (run without `--auth` if that matters)
 - `-a, --autoscroll [rate]` — auto-scroll the wall at rate px/sec
   (default 50); pauses on user input (5s idle resumes) and while the
   lightbox is open
@@ -33,6 +40,16 @@ Everything in memory; nothing written to disk.
 
 Binds `localhost` by default; `-l, --lan` binds all interfaces (`0.0.0.0`)
 — reachable from the local network — and startup prints LAN URLs too.
+`--auth` gates every route behind the token check (independent of
+`--lan`, timing-safe compare, token never echoed in responses).
+
+Caching: a per-run version hash is appended to `/img`, `/thumb`,
+manifest and icon URLs as `?v=` — a restart reshuffles ids, so the
+version guarantees a stale cached thumb can never be served under a
+recycled id. Media responses get `Cache-Control: public, max-age=86400`
+plus a strong `ETag` built from the source file's mtime+size (cheap
+304 revalidation after expiry); icons and the manifest are immutable;
+the HTML shell and API are `no-store`.
 
 - `GET /` — HTML shell (inline CSS/JS, no static files)
 - `GET /manifest.webmanifest` — PWA manifest (`display: standalone`)
@@ -59,6 +76,7 @@ Binds `localhost` by default; `-l, --lan` binds all interfaces (`0.0.0.0`)
   layout) and re-inserted on scroll up; passes are gated by scroll
   distance with per-frame caps so cost stays constant with depth
 - Lazy-load thumbnails (`loading="lazy"`)
+- Media URLs carry the run's `?v=` cache version (see Server)
 - Fancybox v5 (vanilla, no jQuery) lightbox: chevrons, arrow keys,
   mousewheel scroll through images; carousel built from the full
   loaded gallery, unaffected by virtualization trimming
