@@ -40,18 +40,18 @@ The server picks a random free port, prints the URL, and opens your default brow
 
 ## CLI options
 
-| Option | Description |
-| --- | --- |
-| `-d, --directory <dirs>` | Comma-separated directories to scan (default: current working directory) |
-| `-s, --sort <mode>` | `random` (default), `name-asc`, `name-des`, `date-asc`, `date-des` |
-| `-r, --recursive` | Include subdirectories (default: top-level only) |
-| `-e, --exclude-dirs <dirs>` | Comma-separated subdirectory names to exclude (use with `-r`) |
-| `-p, --port <number>` | Port (default: random free port) |
-| `-l, --lan` | Listen on all network interfaces — reachable from the local network (default: localhost only) |
-| `--auth` | Require a session token in the URL to view the wall (see below) |
-| `-a, --autoscroll [rate]` | Auto-scroll the wall at rate px/sec (default 50); pauses on user input (5s idle resumes) and while the lightbox is open |
-| `--no-animation` | Flatten animated images to static thumbnails |
-| `--no-loop` | Stop at the end of the image list instead of looping forever (default: loop) |
+| Option                      | Description                                                                                                             |
+| --------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `-d, --directory <dirs>`    | Comma-separated directories to scan (default: current working directory)                                                |
+| `-e, --exclude-dirs <dirs>` | Comma-separated subdirectory names to exclude (use with `-r`)                                                           |
+| `-s, --sort <mode>`         | `random` (default), `name-asc`, `name-des`, `date-asc`, `date-des`                                                      |
+| `-r, --recursive`           | Include subdirectories (default: top-level only)                                                                        |
+| `-a, --autoscroll [rate]`   | Auto-scroll the wall at rate px/sec (default 50); pauses on user input (5s idle resumes) and while the lightbox is open |
+| `-p, --port <number>`       | Port (default: random free port)                                                                                        |
+| `-l, --lan`                 | Listen on all network interfaces — reachable from the local network (default: localhost only)                           |
+| `--auth`                    | Require a session token in the URL to view the wall (see below)                                                         |
+| `--no-animation`            | Flatten animated images to static thumbnails                                                                            |
+| `--no-loop`                 | Stop at the end of the image list instead of looping forever (default: loop)                                            |
 
 ### Auth
 
