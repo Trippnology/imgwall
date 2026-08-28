@@ -8,7 +8,7 @@ controls (chevrons, arrow keys, scroll).
 
 Use the commander module.
 
-- `-d, --directory` — directory to scan (default: current working directory)
+- `-d, --directory` — comma-separated directories to scan (default: current working directory)
 - `-s, --sort` — `random` (default), `name-asc`, `name-des`, `date-asc`, `date-des`
 - `-r, --recursive` — include subdirectories (default: top-level only)
 - `--port` — default: random free port picked by OS

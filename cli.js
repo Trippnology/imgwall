@@ -10,7 +10,7 @@ program
   .name("imgwall")
   .description("Infinite-scroll masonry image gallery server")
   .version("0.0.1")
-  .option("-d, --directory <dir>", "directory to scan", process.cwd())
+  .option("-d, --directory <dirs>", "comma-separated directories to scan", process.cwd())
   .option("-s, --sort <mode>", "random | name-asc | name-des | date-asc | date-des", "random")
   .option("-r, --recursive", "include subdirectories", false)
   .option("-e, --exclude-dirs <dirs>", "comma-separated subdirectory names to exclude (use with -r)")
@@ -43,19 +43,20 @@ if (opts.autoscroll !== undefined) {
 }
 
 let images;
+const directories = opts.directory.split(",").map((s) => s.trim()).filter(Boolean);
 try {
   const excludeDirs = opts.excludeDirs !== undefined
     ? opts.excludeDirs.split(",").map((s) => s.trim()).filter(Boolean)
     : [];
   console.log(logo());
-  images = await scan(opts.directory, { recursive: opts.recursive, sort: opts.sort, excludeDirs });
+  images = await scan(directories, { recursive: opts.recursive, sort: opts.sort, excludeDirs });
 } catch (err) {
   console.error(err.message);
   exit(1);
 }
 
 if (images.length === 0) {
-  console.error(`No images found in "${opts.directory}".`);
+  console.error(`No images found in "${directories.join(", ")}".`);
   exit(1);
 }
 
