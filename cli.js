@@ -1,0 +1,60 @@
+#!/usr/bin/env node
+
+import { exit } from "node:process";
+import { program } from "commander";
+import { scan } from "./lib/scan.js";
+import { startServer } from "./lib/server.js";
+
+program
+  .name("imgwall")
+  .description("Infinite-scroll masonry image gallery server")
+  .version("0.0.1")
+  .option("-d, --directory <dir>", "directory to scan", process.cwd())
+  .option("-s, --sort <mode>", "random | name-asc | name-des | date-asc | date-des", "random")
+  .option("-r, --recursive", "include subdirectories", false)
+  .option("-e, --exclude-dirs <dirs>", "comma-separated subdirectory names to exclude (use with -r)")
+  .option("-p, --port <number>", "port (default: random free port)")
+  .option("-a, --autoscroll [rate]", "auto-scroll the wall (rate in px/sec, default 50)")
+  .option("--no-animation", "flatten animated images to static thumbnails")
+
+program.parse();
+const opts = program.opts();
+
+if (!["random", "name-asc", "name-des", "date-asc", "date-des"].includes(opts.sort)) {
+  console.error(`Invalid sort mode "${opts.sort}". Use random, name-asc, name-des, date-asc or date-des.`);
+  exit(1);
+}
+
+const port = opts.port !== undefined ? Number(opts.port) : undefined;
+if (port !== undefined && !(Number.isInteger(port) && port >= 0 && port <= 65535)) {
+  console.error(`Invalid port "${opts.port}". Use an integer between 0 and 65535.`);
+  exit(1);
+}
+
+const AUTOSCROLL_DEFAULT = 50; // px/sec
+let autoscroll = 0;
+if (opts.autoscroll !== undefined) {
+  autoscroll = opts.autoscroll === true ? AUTOSCROLL_DEFAULT : Number(opts.autoscroll);
+  if (!Number.isFinite(autoscroll) || autoscroll <= 0) {
+    console.error(`Invalid autoscroll rate "${opts.autoscroll}". Use a positive number (px/sec).`);
+    exit(1);
+  }
+}
+
+let images;
+try {
+  const excludeDirs = opts.excludeDirs !== undefined
+    ? opts.excludeDirs.split(",").map((s) => s.trim()).filter(Boolean)
+    : [];
+  images = await scan(opts.directory, { recursive: opts.recursive, sort: opts.sort, excludeDirs });
+} catch (err) {
+  console.error(err.message);
+  exit(1);
+}
+
+if (images.length === 0) {
+  console.error(`No images found in "${opts.directory}".`);
+  exit(1);
+}
+
+await startServer({ images, port, autoscroll, animation: opts.animation });
