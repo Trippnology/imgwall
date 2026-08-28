@@ -1,6 +1,6 @@
 {
   "name": "@trippnology/imgwall",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Infinite-scroll masonry image gallery server",
   "main": "cli.js",
   "scripts": {
