@@ -12,6 +12,7 @@ Use the commander module.
 - `-s, --sort` — `random` (default), `name-asc`, `name-des`, `date-asc`, `date-des`
 - `-r, --recursive` — include subdirectories (default: top-level only)
 - `--port` — default: random free port picked by OS
+- `-l, --lan` — listen on all network interfaces (default: localhost only)
 - `-a, --autoscroll [rate]` — auto-scroll the wall at rate px/sec
   (default 50); pauses on user input (5s idle resumes) and while the
   lightbox is open
@@ -30,8 +31,8 @@ Use the commander module.
 
 Everything in memory; nothing written to disk.
 
-Binds all interfaces (`0.0.0.0`) — reachable from the local network;
-startup prints localhost + LAN URLs.
+Binds `localhost` by default; `-l, --lan` binds all interfaces (`0.0.0.0`)
+— reachable from the local network — and startup prints LAN URLs too.
 
 - `GET /` — HTML shell (inline CSS/JS, no static files)
 - `GET /manifest.webmanifest` — PWA manifest (`display: standalone`)
