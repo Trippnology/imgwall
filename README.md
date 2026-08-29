@@ -104,4 +104,4 @@ Inline in the HTML shell:
 
 ## License
 
-UNLICENSED — private project.
+[MIT](LICENSE) © Rikki Tripp - [Trippnology](https://trippnology.com/)

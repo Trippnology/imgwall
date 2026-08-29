@@ -9,7 +9,7 @@
   },
   "keywords": [],
   "author": "Rikki Tripp - Trippnology <dev@trippnology.net> (https://trippnology.com/)",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "type": "module",
   "engines": {
     "node": ">=18"
