@@ -2,6 +2,8 @@
 
 Infinite-scroll masonry gallery server. Point it at a directory of images and it serves a web page with a masonry wall, thumbnails, and a lightbox — no build step, nothing written to disk.
 
+![Image Wall screenshot](imagewall.jpg)
+
 ## Requirements
 
 - Node.js 18+

@@ -32,7 +32,8 @@
   },
   "files": [
     "cli.js",
-    "lib/"
+    "lib/",
+    "imagewall.jpg"
   ],
   "type": "module",
   "engines": {
