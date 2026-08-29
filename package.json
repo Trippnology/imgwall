@@ -47,6 +47,6 @@
     "signale": "1.4.0"
   },
   "bin": {
-    "imgwall": "./cli.js"
+    "imgwall": "cli.js"
   }
 }
