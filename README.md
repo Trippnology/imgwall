@@ -1,5 +1,13 @@
 # Image Wall
 
+```
+ __   __    __   ______   __     __   ______   __       __
+/\ \ /\ "-./  \ /\  ___\ /\ \  _ \ \ /\  __ \ /\ \     /\ \
+\ \ \\ \ \-./\ \\ \ \__ \\ \ \/ ".\ \\ \  __ \\ \ \____\ \ \____
+ \ \_\\ \_\ \ \_\\ \_____\\ \__/".~\_\\ \_\ \_\\ \_____\\ \_____\
+  \/_/ \/_/  \/_/ \/_____/ \/_/   \/_/ \/_/\/_/ \/_____/ \/_____/
+```
+
 Infinite-scroll masonry gallery server. Point it at a directory of images and it serves a web page with a masonry wall, thumbnails, and a lightbox — no build step, nothing written to disk.
 
 ![Image Wall screenshot](imagewall.jpg)
