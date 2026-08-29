@@ -7,9 +7,33 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "start": "node cli.js"
   },
-  "keywords": [],
+  "keywords": [
+    "masonry",
+    "gallery",
+    "image",
+    "server",
+    "infinite-scroll",
+    "lightbox",
+    "cli"
+  ],
   "author": "Rikki Tripp - Trippnology <dev@trippnology.net> (https://trippnology.com/)",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Trippnology/imgwall.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Trippnology/imgwall/issues"
+  },
+  "homepage": "https://github.com/Trippnology/imgwall#readme",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "files": [
+    "cli.js",
+    "lib/"
+  ],
   "type": "module",
   "engines": {
     "node": ">=18"
